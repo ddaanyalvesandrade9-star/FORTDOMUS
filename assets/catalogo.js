@@ -36,7 +36,7 @@
   const hasCard = (version) => Number.isInteger(version.precoCartao) && Number.isInteger(version.parcelas) && Number.isInteger(version.valorParcela);
   const minPix = () => Math.min(...PRODUCTS.flatMap((product) => product.versions.map((version) => version.precoPix)));
 
-  /* ---------- Versão na URL (?versao=aco | madeira) ---------- */
+  /* ---------- Versão na URL (?versao=madeira) ---------- */
   const keyIsValid = (product, key) => typeof key === "string" && /^[a-z]{1,16}$/.test(key) && product.versions.some((item) => item.key === key);
 
   // URL primeiro; depois sessionStorage (só como reserva); senão a versão padrão.
@@ -171,11 +171,12 @@
     };
   }
 
-  /* ---------- Seletor [ BASE DE AÇO ] [ BASE DE MADEIRA ] ----------
+  /* ---------- Seletor de base (fica escondido enquanto houver uma só versão) ----------
      role="radiogroup"/"radio", setas, Home, End, Tab e foco visível. Mesmo componente em todo o site. */
   function buildSelector(product, selectedKey, onChange) {
     const root = el("div", "ver-sel");
     root.dataset.produto = product.slug;
+    root.hidden = product.versions.length < 2; // uma única versão: não há o que escolher
     const group = el("div", "ver-sel-group");
     group.setAttribute("role", "radiogroup");
     group.setAttribute("aria-label", `Acabamento da base: ${product.name}`);

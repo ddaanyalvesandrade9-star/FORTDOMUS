@@ -3,10 +3,11 @@
   É a ÚNICA fonte de preços, textos e fotos: a vitrine (/equipamentos), as páginas de produto, a página inicial,
   os dados estruturados (SEO) e a mensagem do WhatsApp leem tudo daqui. Nenhum componente repete valores.
 
-  Cada produto tem duas versões (acabamento da base): "aco" e "madeira".
+  Cada produto tem hoje uma única versão (acabamento da base): "madeira". A versão "aco" foi retirada do catálogo
+    em 30/11/2026. O código aceita mais de uma versão: com uma só, o seletor de base fica escondido.
   Cada versão é uma variação independente, com:
     id            identificador estável "<slug do produto>:<chave da versão>"
-    key / label   chave usada na URL (?versao=aco | ?versao=madeira) e nome exibido
+    key / label   chave usada na URL (?versao=madeira) e nome exibido
     precoPix      preço no Pix, em CENTAVOS = precoCartao com 8% de desconto (o desconto é configurado na InfinitePay)
     precoCartao   preço no cartão, em CENTAVOS (null = não exibir)
     parcelas      número de parcelas sem juros (5)
@@ -29,7 +30,7 @@ window.FORT_DOMUS_PRODUCTS = [
     name: "Organizador Tático",
     category: "Organização para a sua rotina",
     summary: "Um organizador vertical para acomodar farda, colete, cinto, boné e coturno, aproveitando melhor o espaço.",
-    defaultVersion: "aco",
+    defaultVersion: "madeira",
     highlights: [
       "Estrutura em tubo de aço galvanizado 20×20 mm e chapa de aço 18",
       "Pintura de alta qualidade",
@@ -48,17 +49,6 @@ window.FORT_DOMUS_PRODUCTS = [
     entrega: "Entrega grátis em Campina Grande. Outras cidades: frete calculado pelo CEP na finalização da compra, antes do pagamento.",
     versions: [
       {
-        id: "organizador:aco", key: "aco", label: "Base de aço",
-        precoPix: 59791, precoCartao: 64990, parcelas: 5, valorParcela: 12998,
-        fotos: [{ src: "assets/produtos/organizador-aco.png", alt: "Organizador Tático com base de aço: bandeja superior preta e prateleira inferior em grade de aço, com farda, colete, cinto, boné e coturnos", width: 1136, height: 1408 }],
-        ilustrativa: true,
-        descricaoCurta: "Bandeja superior em madeira tratada com stain e prateleira inferior em grade de aço.",
-        destaques: ["Bandeja superior em madeira tratada com stain (proteção contra umidade)", "Prateleira inferior em grade de aço"],
-        specs: [{ label: "Bandeja e prateleira", value: "Bandeja superior em madeira tratada com stain (proteção contra umidade) e prateleira inferior em grade de aço" }],
-        lojaUrl: "https://loja.infinitepay.io/fortdomus/ppv1252-organizador-tatico", // link do produto desta versão na Loja Online da InfinitePay (vazio = botão do WhatsApp)
-        status: "",
-      },
-      {
         id: "organizador:madeira", key: "madeira", label: "Base de madeira",
         precoPix: 54990, precoCartao: 59771, parcelas: 5, valorParcela: 11954,
         fotos: [{ src: "assets/produtos/organizador-madeira.png", alt: "Organizador Tático com base de madeira: bandeja superior e prateleira inferior em madeira clara sobre estrutura metálica preta, com farda, colete, cinto, boné e coturnos", width: 1136, height: 1408 }],
@@ -76,7 +66,7 @@ window.FORT_DOMUS_PRODUCTS = [
     name: "Organizador Tático Cofre Senha",
     category: "Organização e segurança para a sua rotina",
     summary: "Organizador com cofre eletrônico compacto fixado no topo, para guardar documentos, dinheiro e objetos de valor.",
-    defaultVersion: "aco",
+    defaultVersion: "madeira",
     highlights: [
       "Cofre eletrônico compacto fixado no topo, com abertura por senha e chave",
       "Para guardar documentos, dinheiro e objetos de valor",
@@ -99,17 +89,6 @@ window.FORT_DOMUS_PRODUCTS = [
     entrega: "Entrega grátis em Campina Grande. Outras cidades: frete calculado pelo CEP na finalização da compra, antes do pagamento.",
     versions: [
       {
-        id: "organizador-cofre-simples:aco", key: "aco", label: "Base de aço",
-        precoPix: 101191, precoCartao: 109990, parcelas: 5, valorParcela: 21998,
-        fotos: [{ src: "assets/produtos/organizador-cofre-simples-aco.png", alt: "Organizador Tático Cofre Senha e base de aço: cofre eletrônico de porta frontal, com teclado e chave, fixado na bandeja superior, e prateleira inferior em grade de aço", width: 1136, height: 1408 }],
-        ilustrativa: true,
-        descricaoCurta: "Bandeja superior em madeira tratada com stain e prateleira inferior em grade de aço.",
-        destaques: ["Bandeja superior em madeira tratada com stain (proteção contra umidade)", "Prateleira inferior em grade de aço"],
-        specs: [{ label: "Bandeja e prateleira", value: "Bandeja superior em madeira tratada com stain (proteção contra umidade) e prateleira inferior em grade de aço" }],
-        lojaUrl: "https://loja.infinitepay.io/fortdomus/njg8682-organizador-tatico-cofre-senha", // link do produto desta versão na Loja Online da InfinitePay (vazio = botão do WhatsApp)
-        status: "",
-      },
-      {
         id: "organizador-cofre-simples:madeira", key: "madeira", label: "Base de madeira",
         precoPix: 96591, precoCartao: 104990, parcelas: 5, valorParcela: 20998,
         fotos: [{ src: "assets/produtos/organizador-cofre-simples-madeira.png", alt: "Organizador Tático Cofre Senha e base de madeira: cofre eletrônico de porta frontal, com teclado e chave, sobre bandeja de madeira clara, e prateleira inferior de madeira sobre estrutura metálica preta", width: 1136, height: 1408 }],
@@ -127,7 +106,7 @@ window.FORT_DOMUS_PRODUCTS = [
     name: "Organizador Tático Cofre Biométrico",
     category: "Organização e segurança para a sua rotina",
     summary: "Organizador com cofre eletrônico fixado no topo, com abertura por biometria, para guardar documentos, dinheiro e objetos de valor.",
-    defaultVersion: "aco",
+    defaultVersion: "madeira",
     highlights: [
       "Cofre eletrônico fixado no topo, com abertura superior por biometria (impressão digital), senha ou chave de emergência",
       "Entrada USB-C para emergência",
@@ -153,17 +132,6 @@ window.FORT_DOMUS_PRODUCTS = [
     garantia: "Garantia de 90 dias contra defeito de fabricação.",
     entrega: "Entrega grátis em Campina Grande. Outras cidades: frete calculado pelo CEP na finalização da compra, antes do pagamento.",
     versions: [
-      {
-        id: "organizador-cofre-premium:aco", key: "aco", label: "Base de aço",
-        precoPix: 128791, precoCartao: 139990, parcelas: 5, valorParcela: 27998,
-        fotos: [{ src: "assets/produtos/organizador-cofre-premium-aco.png", alt: "Organizador Tático Cofre Biométrico e base de aço: cofre baixo com tampa superior e leitor de impressão digital fixado no topo, e prateleira inferior em grade de aço", width: 1136, height: 1408 }],
-        ilustrativa: true,
-        descricaoCurta: "Bandeja superior em madeira tratada com stain e prateleira inferior em grade de aço.",
-        destaques: ["Bandeja superior em madeira tratada com stain (proteção contra umidade)", "Prateleira inferior em grade de aço"],
-        specs: [{ label: "Bandeja e prateleira", value: "Bandeja superior em madeira tratada com stain (proteção contra umidade) e prateleira inferior em grade de aço" }],
-        lojaUrl: "https://loja.infinitepay.io/fortdomus/ymx0493-organizador-tatico-cofre-biometrico", // link do produto desta versão na Loja Online da InfinitePay (vazio = botão do WhatsApp)
-        status: "",
-      },
       {
         id: "organizador-cofre-premium:madeira", key: "madeira", label: "Base de madeira",
         precoPix: 124191, precoCartao: 134990, parcelas: 5, valorParcela: 26998,

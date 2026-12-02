@@ -25,11 +25,11 @@ for (const file of fs.readdirSync(path.join(ROOT, "assets"))) if (file.endsWith(
 const IGNORED = /(^|[\\/])(comprar|pedido|admin|design[-_]system4?|index\(1\)|confirmar-whatsapp|checkout|pedido|admin|confirm-lead)\.(html|js)$/i;
 const FILES = PUBLISHED.filter((file) => !IGNORED.test(file));
 
-test("lojaUrl de cada versão é um dos 3 links aprovados", () => {
+test("lojaUrl de cada versão é um dos links aprovados", () => {
   const source = fs.readFileSync(path.join(ROOT, "assets", "products-data.js"), "utf8");
   const urls = [...source.matchAll(/lojaUrl:\s*"([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
-  // 5 ou 6: a versão Biométrico/aço pode ficar sem link (botão cai no WhatsApp) até a loja ter estoque.
-  assert.ok(urls.length >= 5 && urls.length <= 6, "esperado 5 ou 6 versões com link");
+  // 3 versões (uma por modelo, base de madeira). Uma versão sem link cai no WhatsApp até a loja ter estoque.
+  assert.ok(urls.length >= 2 && urls.length <= 3, "esperado 2 ou 3 versões com link");
   for (const url of urls) assert.ok(APPROVED_STORE_LINKS.has(url), `link não aprovado: ${url}`);
 });
 
