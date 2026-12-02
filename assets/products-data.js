@@ -41,7 +41,7 @@ window.FORT_DOMUS_PRODUCTS = [
       { label: "Estrutura", value: "Tubo de aço galvanizado 20×20 mm e chapa de aço 18" },
       { label: "Pintura", value: "Pintura de alta qualidade" },
       { label: "Ganchos", value: "Ganchos sob medida" },
-      { label: "Altura", value: "≈ 105 cm" },
+      { label: "Altura", value: "≈ 95 cm" },
       { label: "Base", value: "45 × 45 cm" },
     ],
     uso: "Para farda, colete, cinto, boné, coturnos e acessórios.",

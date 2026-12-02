@@ -141,10 +141,6 @@
   const priceSlot = el("div", "pi-price-slot");
   priceSlot.append(C.priceEl(version));
 
-  const baseLabel = el("p", "pdp-label");
-  const syncLabel = () => { baseLabel.textContent = `Base: ${version.label}`; };
-  syncLabel();
-
   const makeBuy = (className) => {
     const link = el("a", `button pi-cta ${className}`, "Comprar");
     link.target = "_blank";
@@ -188,7 +184,6 @@
     photoIndex = 0;
     priceSlot.replaceChildren(C.priceEl(version));
     renderBlocks();
-    syncLabel();
     syncBuyAll();
     syncSticky();
     C.syncDuvidaLinks(product, version);
@@ -212,7 +207,6 @@
     el("span", "eyebrow", product.category),
     el("h1", "", product.name),
     priceSlot,
-    baseLabel,
     selector.element,
     buy,
     buyNote,
